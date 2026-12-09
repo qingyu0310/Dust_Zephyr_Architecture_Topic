@@ -65,5 +65,4 @@ struct Message
 }
 
 ZBUS_CHAN_DECLARE(pub_remote_to);
-
 ZBUS_OBS_DECLARE(sub_remote_to);

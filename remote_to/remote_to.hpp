@@ -52,6 +52,7 @@ struct Message
     StartMode   reload_ctrl     = StartMode::Off;
     StartMode   autoaim_ctrl    = StartMode::Off;
     StartMode   supercap_ctrl   = StartMode::Off;
+	
     StartMode   robot_ctrl      = StartMode::On;	// 整车总开关
 
     // 自定义字段

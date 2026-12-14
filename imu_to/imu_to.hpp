@@ -28,7 +28,6 @@ struct Message
     float roll        = 0.0f;
     float pitch       = 0.0f;
     float yaw         = 0.0f;
-    float yaw_total   = 0.0f;
 };
 
 } // namespace topic::imu_to

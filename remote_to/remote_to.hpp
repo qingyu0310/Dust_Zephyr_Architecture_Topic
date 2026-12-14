@@ -16,16 +16,17 @@
 
 namespace topic::remote_to {
 
-enum class ChassisMode : uint8_t
-{
-    Normal = 0,
-    Spin,
-};
-
 enum class StartMode : uint8_t
 {
     Off = 0,
     On,
+};
+
+enum class SwitchMode : uint8_t
+{
+    Up = 0,
+    Mid,
+    Down,
 };
 
 struct Channel
@@ -45,22 +46,20 @@ struct Message
     float yaw      = 0.0f;
     float pitch    = 0.0f;
 
-    // 模式标志
-    ChassisMode chassis_mode    = ChassisMode::Normal;
+    // 通用两态开关
+    StartMode   start1          = StartMode::Off;
+    StartMode   start2          = StartMode::Off;
+    StartMode   start3          = StartMode::Off;
+    StartMode   start4          = StartMode::Off;
+    StartMode   start5          = StartMode::Off;
+    StartMode   start6          = StartMode::Off;
+    StartMode   start7          = StartMode::Off;
 
-    StartMode   shoot_ctrl      = StartMode::Off;
-    StartMode   reload_ctrl     = StartMode::Off;
-    StartMode   autoaim_ctrl    = StartMode::Off;
-    StartMode   supercap_ctrl   = StartMode::Off;
-	
-    StartMode   robot_ctrl      = StartMode::On;	// 整车总开关
-
-    // 自定义字段
-    StartMode   custom1         = StartMode::Off;
-    StartMode   custom2         = StartMode::Off;
-    StartMode   custom3         = StartMode::Off;
-    StartMode   custom4         = StartMode::Off;
-    StartMode   custom5         = StartMode::Off;
+    // 通用三态开关
+    SwitchMode  switch1         = SwitchMode::Mid;
+    SwitchMode  switch2         = SwitchMode::Mid;
+    SwitchMode  switch3         = SwitchMode::Mid;
+    SwitchMode  switch4         = SwitchMode::Mid;
 };
 
 }

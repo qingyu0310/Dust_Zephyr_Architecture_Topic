@@ -16,6 +16,7 @@
 
 extern struct k_msgq user_can0_msgq;
 extern struct k_msgq user_can1_msgq;
+extern struct k_msgq user_can3_msgq;
 
 namespace topic::to_can_tx {
 

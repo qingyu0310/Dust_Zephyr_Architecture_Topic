@@ -16,6 +16,6 @@
 
 K_MSGQ_DEFINE(user_can0_msgq,  sizeof(topic::to_can_tx::Message), 8,  4);  // 深度 8（最多 2 拍），4 字节对齐，满时 K_NO_WAIT 直接丢帧
 K_MSGQ_DEFINE(user_can1_msgq,  sizeof(topic::to_can_tx::Message), 16, 4);  // 深度 16，4 字节对齐，满时 K_NO_WAIT 直接丢帧
-K_MSGQ_DEFINE(user_can3_msgq,  sizeof(topic::to_can_tx::Message), 16, 4);  // 深度 16，4 字节对齐，满时 K_NO_WAIT 直接丢帧
+K_MSGQ_DEFINE(user_can2_msgq,  sizeof(topic::to_can_tx::Message), 16, 4);  // 深度 16，4 字节对齐，满时 K_NO_WAIT 直接丢帧
 
 

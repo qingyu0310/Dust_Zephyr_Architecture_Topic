@@ -9,16 +9,27 @@
  * 
  */
 
-#include <zephyr/zbus/zbus.h>
+#include <zephyr/kernel.h>
 #include "remote_to.hpp"
 
 #pragma message "Compiling Topic/Remote_to"
 
-ZBUS_CHAN_DEFINE(pub_remote_to,
-                 topic::remote_to::Message,
-                 NULL,
-                 NULL,
-                 ZBUS_OBSERVERS(sub_remote_to),
-                 ZBUS_MSG_INIT({}));
+namespace topic::remote_to {
 
-ZBUS_SUBSCRIBER_DEFINE(sub_remote_to, 10);
+static Message latest_ {};
+
+void Publish(const Message& msg)
+{
+    const unsigned int key = irq_lock();
+    latest_ = msg;
+    irq_unlock(key);
+}
+
+void Read(Message& out)
+{
+    const unsigned int key = irq_lock();
+    out = latest_;
+    irq_unlock(key);
+}
+
+} // namespace topic::remote_to

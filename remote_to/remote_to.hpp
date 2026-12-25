@@ -12,7 +12,6 @@
 #pragma once
 
 #include <cstdint>
-#include <zephyr/zbus/zbus.h>
 
 namespace topic::remote_to {
 
@@ -62,7 +61,14 @@ struct Message
     SwitchMode  switch4         = SwitchMode::Mid;
 };
 
-}
+/**
+ * @brief 快路径发布遥控最新快照（短 irq_lock 拷贝，零 zbus 锁开销）
+ */
+void Publish(const Message& msg);
 
-ZBUS_CHAN_DECLARE(pub_remote_to);
-ZBUS_OBS_DECLARE(sub_remote_to);
+/**
+ * @brief 快路径读取遥控最新快照（短 irq_lock 拷贝）
+ */
+void Read(Message& out);
+
+}
